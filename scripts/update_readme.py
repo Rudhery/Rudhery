@@ -1,7 +1,7 @@
 """Atualiza as partes vivas do README: número de releases e downloads do Cay.
 
-Os números ficam dentro de assets/themes/*/p-cay.svg (todos os temas, para que
-trocar de tema não traga números velhos).
+Os números ficam em todo assets/**/p-cay.svg (o README atual usa assets/orbit/;
+os temas antigos em assets/themes/ também são mantidos em dia).
 
 Roda na GitHub Action (.github/workflows/readme.yml). Só usa a biblioteca padrão.
 """
@@ -12,7 +12,7 @@ import urllib.request
 from pathlib import Path
 
 USER = "Rudhery"
-THEMES = Path(__file__).resolve().parent.parent / "assets" / "themes"
+ASSETS = Path(__file__).resolve().parent.parent / "assets"
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
 
 
@@ -40,7 +40,7 @@ def main():
     cay = [r for r in api(f"/repos/{USER}/cay/releases") if not r["draft"] and r["published_at"]]
     downloads = sum(a["download_count"] for r in cay for a in r.get("assets", []))
 
-    for svg in sorted(THEMES.glob("*/p-cay.svg")):
+    for svg in sorted(ASSETS.glob("**/p-cay.svg")):
         text = svg.read_text(encoding="utf-8")
         new = stat(text, "RELEASES", str(len(cay)))
         new = stat(new, "DOWNLOADS", f"{downloads:,}")
