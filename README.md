@@ -1,12 +1,6 @@
 <!-- Artes geradas por `python scripts/gerar_svgs.py` (assets/orbit/). O tema antigo fica em assets/themes/noir. -->
-<a href="https://github.com/Rudhery"><img src="assets/orbit/hero.svg" alt="Rudhery Hotz. Full-stack engineer, 17. I build products end to end: backend, web, desktop, and the details in between." width="100%"/></a>
-
-<p align="center">
-  <a href="https://nextchat.nextsistem.dev.br"><img src="assets/orbit/nav-nextchat.svg" alt="NextChat" height="40"/></a>
-  <a href="https://deliveryfacil.net.br"><img src="assets/orbit/nav-delivery.svg" alt="Delivery Fácil" height="40"/></a>
-  <a href="#more-projects"><img src="assets/orbit/nav-projects.svg" alt="Projects" height="40"/></a>
-  <a href="#stack"><img src="assets/orbit/nav-stack.svg" alt="Stack" height="40"/></a>
-  <a href="mailto:rudhery.hotz@outlook.com"><img src="assets/orbit/nav-email.svg" alt="Email" height="40"/></a>
+<p align="center"><a href="https://github.com/Rudhery"><img src="assets/orbit/hero.svg" alt="Rudhery Hotz. Full-stack engineer, 17. I build products end to end: backend, web, desktop, and the details in between." width="100%"/></a><br>
+<a href="https://nextchat.nextsistem.dev.br"><img src="assets/orbit/nav-nextchat.svg" alt="NextChat" width="20%"/></a><a href="https://deliveryfacil.net.br"><img src="assets/orbit/nav-delivery.svg" alt="Delivery Fácil" width="20%"/></a><a href="#more-projects"><img src="assets/orbit/nav-projects.svg" alt="Projects" width="20%"/></a><a href="#stack"><img src="assets/orbit/nav-stack.svg" alt="Stack" width="20%"/></a><a href="mailto:rudhery.hotz@outlook.com"><img src="assets/orbit/nav-email.svg" alt="Email" width="20%"/></a>
 </p>
 
 <img src="assets/orbit/whoami.svg" alt="whoami: Rudhery Hotz, full-stack engineer, 17. Focus: Go on PostgreSQL, Angular with signals, native Windows apps on the system compositor, AI agents that work alongside people through APIs and MCP. Clean architecture, fast interfaces, and the quiet polish that separates good products from great ones." width="100%"/>

@@ -176,56 +176,51 @@ def seq(p, nome, ciclo, ini, fim=92, dur=6, y=10):
 
 # ================================================================== peças
 def hero():
-    p = Peca('hero.svg', 1200, 680)
+    p = Peca('hero.svg', 1200, 600)
     p.fundo(22, '#000', borda=False, grao=.14)
-    cx, cy, ang = 905, 296, -14
-    r, d = raios('h', 1.05)
+    # a arte da landing do Orbit: planeta verde, duas órbitas, raios girando e dois satélites
+    cx, cy = 900, 262
+    r, d = raios('h', 1.1)
     p.defs.append(d)
-    p.add(f'<g transform="translate({cx} {cy})">{r}</g>')
-    aneis = [(112, 37, 'Cay', 'pBranco', 9, 16, 0, BRANCO),
-             (176, 58, 'nudge', 'pVerde', 8, 24, -9, CINZA),
-             (238, 78, 'NextChat', 'pVerde', 13, 34, -4, BRANCO),
-             (238, 78, 'FolderHub', 'pCinza', 9, 34, -21, CINZA),
-             (300, 100, 'Delivery Fácil', 'pLaranja', 12, 46, -14, BRANCO)]
-    feitos = set()
-    for i, (rx, ry, nome, grad, raio, dur, atraso, cor) in enumerate(aneis):
-        caminho = elipse_girada(rx, ry, ang)
-        if rx not in feitos:
-            feitos.add(rx)
-            tracejado = ' stroke-dasharray="5 7" class="fluxo"' if i % 2 else ''
-            p.add(f'<path transform="translate({cx} {cy})" d="{caminho}" stroke="rgba(255,255,255,{.55 if not tracejado else .32})"{tracejado}/>')
-        p.add(f'<g transform="translate({cx} {cy})"><g>'
-              f'<circle r="{raio}" fill="url(#{grad})"/>'
-              + p.t(raio + 9, 4.5, nome, 13, cor, 500, True, .5)
-              + f'<animateMotion dur="{dur}s" begin="{atraso}s" repeatCount="indefinite" path="{caminho}"/></g></g>')
-    p.add(f'<circle cx="{cx}" cy="{cy}" r="40" fill="url(#pBranco)" class="brilho" style="--c:rgba(255,255,255,.7)"/>')
-    p.add(p.t(cx, cy + 6, 'RH', 17, '#111', 700, anchor='middle', ls=-.5))
-    p.add(estrela(560, 96, 34, BRANCO), estrela(1150, 460, 18, LARANJA, 1.3), estrela(1110, 70, 11, BRANCO, .6, 2.6))
-    p.add(f'<g class="f"><circle cx="62" cy="118" r="4" fill="{VERDE}" class="pisca"/>'
-          + p.t(76, 123, 'Go · Angular · .NET · Win32 · AI agents', 15, '#d4d4d4', 500, True) + '</g>')
-    p.add(f'<g class="f" style="animation-delay:.15s">{p.t(52, 238, "Rudhery", 112, BRANCO, 600, ls=-5.5)}</g>')
-    p.add(f'<g class="f" style="animation-delay:.3s">{p.t(52, 344, "Hotz.", 112, BRANCO, 600, ls=-5.5)}</g>')
-    p.add(f'<g class="f" style="animation-delay:.5s">{p.t(58, 402, "Full-stack engineer, 17. I build products end to end:", 21, "#c4c4c4")}'
-          f'{p.t(58, 432, "backend, web, desktop, and the details in between.", 21, "#c4c4c4")}</g>')
-    p.add(f'<g class="f" style="animation-delay:.7s">'
-          + p.t(58, 500, 'Everything orbiting here is shipped.', 15, CINZA2, 500, True) + '</g>')
-    p.add(f'<rect y="604" width="1200" height="76" fill="#000"/><line x1="0" x2="1200" y1="604.5" y2="604.5" stroke="#1a1a1a"/>')
-    p.add(faixa(p, 648, ['GO', 'ANGULAR', 'TYPESCRIPT', '.NET', 'POSTGRESQL', 'REDIS', 'ELECTRON', 'WIN32', 'DOCKER',
+    p.add(f'<g transform="translate({cx} {cy})">{r}<g transform="rotate(-16)">'
+          f'<ellipse rx="205" ry="69" stroke="rgba(255,255,255,.75)" stroke-width="1.5"/>'
+          f'<ellipse rx="292" ry="99" stroke="rgba(255,255,255,.34)" stroke-dasharray="6 7" class="fluxo"/>'
+          f'<path id="ha" d="M-205 0a205 69 0 1 0 410 0a205 69 0 1 0 -410 0"/>'
+          f'<path id="hb" d="M-292 0a292 99 0 1 0 584 0a292 99 0 1 0 -584 0"/></g>'
+          f'<circle r="54" fill="url(#pVerde)" class="brilho" style="--c:rgba(34,197,94,.85)"/>'
+          f'<g transform="rotate(-16)"><circle r="7.5" fill="#fff" filter="url(#luz)"><animateMotion dur="10s" repeatCount="indefinite"><mpath href="#ha"/></animateMotion></circle>'
+          f'<circle r="6.5" fill="{LARANJA}" filter="url(#luz)"><animateMotion dur="17s" begin="-6s" repeatCount="indefinite"><mpath href="#hb"/></animateMotion></circle></g></g>')
+    p.add(estrela(700, 100, 40, BRANCO), estrela(1130, 440, 18, LARANJA, 1.3), estrela(1140, 80, 12, BRANCO, .6, 2.6))
+    p.add(f'<g class="f"><circle cx="62" cy="98" r="4" fill="{VERDE}" class="pisca"/>'
+          + p.t(76, 103, 'Go · Angular · .NET · Win32 · AI agents', 15, '#d4d4d4', 500, True) + '</g>')
+    p.add(f'<g class="f" style="animation-delay:.15s">{p.t(52, 218, "Rudhery", 112, BRANCO, 600, ls=-5.5)}</g>')
+    p.add(f'<g class="f" style="animation-delay:.3s">{p.t(52, 324, "Hotz.", 112, BRANCO, 600, ls=-5.5)}</g>')
+    p.add(f'<g class="f" style="animation-delay:.5s">{p.t(58, 382, "Full-stack engineer, 17. I build products end to end:", 21, "#c4c4c4")}'
+          f'{p.t(58, 412, "backend, web, desktop, and the details in between.", 21, "#c4c4c4")}</g>')
+    p.add(f'<rect y="526" width="1200" height="74" fill="#000"/><line x1="0" x2="1200" y1="526.5" y2="526.5" stroke="#1a1a1a"/>')
+    p.add(faixa(p, 569, ['GO', 'ANGULAR', 'TYPESCRIPT', '.NET', 'POSTGRESQL', 'REDIS', 'ELECTRON', 'WIN32', 'DOCKER',
                          'RABBITMQ', 'CLAUDE', 'MCP', 'WHATSAPP'], 15, 42))
     p.salva()
 
 
-def nav(nome, rotulo, tipo='escuro', ponto=None):
-    tam, ls = 14, 1.5
-    w = round(mede(rotulo, tam, True, ls) + (64 if ponto else 44))
-    p = Peca(nome, w, 48)
-    fill, cor = (BRANCO, '#000') if tipo == 'claro' else ('#0a0a0a', BRANCO)
-    p.add(f'<rect x=".5" y=".5" width="{w-1}" height="47" rx="12" fill="{fill}"' + ('' if tipo == 'claro' else ' stroke="#333"') + '/>')
-    x = 22
+def nav(i, total, nome, rotulo, seta, ponto=None, claro=False):
+    """Um pedaço da barra de navegação: os 5 lado a lado (20% cada) formam uma barra só."""
+    W, H, R = 240, 72, 18
+    p = Peca(nome, W, H)
+    esq, dir_ = (R if i == 0 else 0), (R if i == total - 1 else 0)
+    forma = (f'M{esq} .5H{W-dir_}' + (f'A{R} {R} 0 0 1 {W-.5} {R}' if dir_ else f'H{W}') + f'V{H-dir_-.5}'
+             + (f'A{R} {R} 0 0 1 {W-dir_} {H-.5}' if dir_ else f'V{H-.5}') + f'H{esq}'
+             + (f'A{R} {R} 0 0 1 .5 {H-esq}' if esq else 'H0') + f'V{esq}' + (f'A{R} {R} 0 0 1 {esq} .5' if esq else 'V.5') + 'Z')
+    p.add(f'<path d="{forma}" fill="{BRANCO if claro else "#0a0a0a"}" stroke="{BRANCO if claro else "#262626"}"/>')
+    if i and not claro:
+        p.add(f'<path d="M.5 16V{H-16}" stroke="#262626"/>')
+    cor = '#000' if claro else BRANCO
+    x = 28
     if ponto:
-        p.add(f'<circle cx="26" cy="24" r="4" fill="{ponto}" class="pisca"/>')
-        x = 42
-    p.add(p.t(x, 29, rotulo, tam, cor, 500, True, ls))
+        p.add(f'<circle cx="30" cy="36" r="4.5" fill="{ponto}" class="pisca"/>')
+        x = 46
+    p.add(f'<g class="f" style="animation-delay:{i*.08:.2f}s">' + p.t(x, 42, rotulo, 17, cor, 600, ls=-.3)
+          + p.t(W - 26, 42, seta, 17, '#000' if claro else CINZA2, 500, True, anchor='end') + '</g>')
     p.salva()
 
 
@@ -606,11 +601,11 @@ def numeros_cay():
 if __name__ == '__main__':
     rel, dl = numeros_cay()
     hero()
-    nav('nav-nextchat.svg', 'NEXTCHAT', ponto=VERDE)
-    nav('nav-delivery.svg', 'DELIVERY FÁCIL', ponto=LARANJA)
-    nav('nav-projects.svg', 'PROJECTS')
-    nav('nav-stack.svg', 'STACK')
-    nav('nav-email.svg', 'EMAIL', 'claro')
+    nav(0, 5, 'nav-nextchat.svg', 'NextChat', '↗', VERDE)
+    nav(1, 5, 'nav-delivery.svg', 'Delivery Fácil', '↗', LARANJA)
+    nav(2, 5, 'nav-projects.svg', 'Projects', '↓')
+    nav(3, 5, 'nav-stack.svg', 'Stack', '↓')
+    nav(4, 5, 'nav-email.svg', 'Email', '→', claro=True)
     whoami()
     cabecalho('h-work.svg', '§ 02', 'Selected work', 'shipped and in production')
     nextchat()
